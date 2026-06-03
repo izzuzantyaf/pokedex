@@ -1,10 +1,12 @@
+import { queryOptions } from '@tanstack/react-query'
+
 import { pokeApi } from './toolkits'
 import type { NamedAPIResourceList, PaginationParams } from './types'
 
 export function pokemonListQueryOptions(params?: PaginationParams) {
   const limit = params?.limit ?? 20
   const offset = params?.offset ?? 0
-  return {
+  return queryOptions({
     queryKey: ['pokemonList', { limit, offset }],
     queryFn: () =>
       pokeApi
@@ -12,5 +14,5 @@ export function pokemonListQueryOptions(params?: PaginationParams) {
           searchParams: { limit, offset },
         })
         .json<NamedAPIResourceList>(),
-  }
+  })
 }

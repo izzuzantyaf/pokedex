@@ -14,11 +14,13 @@ trigger: always_on
   - Examples:
 
 ```ts
+import { queryOptions } from '@tanstack/react-query';
+
 // Query options example
-export const apiHealthQueryOptions = {
+export const apiHealthQueryOptions = queryOptions({
   queryKey: ['api-health'],
   queryFn: () => client.get('/health'),
-};
+});
 
 // Mutation options example
 export const uploadFileMutationOptions = {
